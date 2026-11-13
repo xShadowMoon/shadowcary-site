@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>雾冬Hanaki 歌切合集</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f2fb;--card:#fff;--ink:#2b2d42;--sub:#8b90a8;--pink:#fb7299;--chip:#f1f0fa}
+@media (prefers-color-scheme:dark){:root{--bg:#16151d;--card:#22212b;--ink:#ecebf3;--sub:#9a98ad;--chip:#2d2c38}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+header{padding:28px 16px 8px;max-width:1100px;margin:0 auto}h1{margin:0;font-size:26px}header p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;background:var(--bg);z-index:2}
+input,select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid transparent;background:var(--card);color:var(--ink);min-width:0}
+input{flex:1 1 220px}.chips{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--chip);color:var(--ink);padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--pink);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+a.card{display:block;background:var(--card);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 4px 14px rgba(80,80,140,.08)}
+a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--chip)}
+.info{padding:10px 12px 12px}.t{font-weight:700;font-size:16px;line-height:1.4}.x{color:var(--pink);font-size:13px;margin-top:2px}
+.m{color:var(--sub);font-size:12.5px;margin-top:4px}.empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:40px 0}
+</style></head><body>
+<header><p style="margin:0 0 8px"><a href="/" style="color:var(--sub);text-decoration:none">← 雾冬hanaki 粉丝站</a></p><h1>雾冬Hanaki 歌切合集</h1><p>切片man · Ro琪希 · 共 <span id="count"></span> 个歌切 · 更新于 <span id="upd">…</span></p></header>
+<div class="bar"><input id="q" placeholder="搜歌名或歌手，比如 雨爱、Troye"><select id="sort"><option value="d">最新发布</option><option value="p">播放最多</option><option value="n">按歌名</option></select></div>
+<div class="chips" id="singers"></div><main id="list"></main>
+<script>
+let DATA = [];
+const norm = s => String(s).normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '');
+let singer = '';
+const e = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const cover = u => { const f = String(u || '').split('/').pop(); return /^[0-9a-f]{20,}\.(png|jpe?g|webp|gif)$/i.test(f) ? '/songs/cover/' + f : ''; };
+const day = t => new Date(t * 1000).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' });
+function chips() {
+  const count = {}; DATA.forEach(r => { const k = (r.s || '歌手还没记上').split(' / ')[0]; count[k] = (count[k] || 0) + 1; });
+  const top = Object.entries(count).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
+  document.getElementById('singers').innerHTML = '<button class="chip on" data-s="">全部</button>' + top.map(([k, n]) => '<button class="chip" data-s="' + e(k) + '">' + e(k) + ' ' + n + '</button>').join('');
+}
+document.getElementById('singers').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; singer = b.dataset.s; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); draw(); };
+function draw() {
+  const q = norm(document.getElementById('q').value), by = document.getElementById('sort').value;
+  let list = DATA.filter(r => (!q || norm(r.n + r.s + r.x).includes(q)) && (!singer || (r.s || '').startsWith(singer)));
+  list.sort((a, b) => by === 'p' ? b.p - a.p : by === 'n' ? a.n.localeCompare(b.n, 'zh-CN') : b.d - a.d);
+  document.getElementById('count').textContent = DATA.length;
+  document.getElementById('list').innerHTML = list.map(r => '<a class="card" target="_blank" rel="noopener" href="https://www.bilibili.com/video/' + e(r.b) + '"><img loading="lazy" src="' + cover(r.c) + '" alt=""><div class="info"><div class="t">《' + e(r.n) + '》</div>' + (r.x ? '<div class="x">' + e(r.x) + '</div>' : '') + '<div class="m">' + e(r.s || '歌手还没记上') + ' · ' + day(r.d) + ' · ' + e(r.l) + ' · ▶ ' + e(r.p) + '</div></div></a>').join('') || '<div class="empty">没找到，换个词试试</div>';
+}
+document.getElementById('q').oninput = draw; document.getElementById('sort').onchange = draw;
+document.getElementById('list').innerHTML = '<div class="empty">加载中…</div>';
+fetch('/songs/data.json').then(r => r.json()).then(d => {
+  DATA = d.songs || [];
+  document.getElementById('upd').textContent = new Date(d.updated).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }).slice(0, -3) + '（北京时间）';
+  chips(); draw();
+}).catch(() => { document.getElementById('list').innerHTML = '<div class="empty">加载失败，刷新一下试试</div>'; });
+</script></body></html>
