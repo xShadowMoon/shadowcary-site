@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Cary</title>
-<meta name="description" content="Shadow Cary — bots, song archives, AI covers and small games, built for fun.">
+<meta name="description" content="Shadow Cary — bots, small web tools and games, built for fun.">
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
@@ -80,6 +80,8 @@ html.l-en .zh,html.l-zh .en{display:none!important}
 .lang:hover{border-color:var(--accent)}
 nav .right{display:flex;align-items:center;gap:22px}
 @media(max-width:860px){nav ul{display:none}}
+/* Hanaki-related content is hidden for now. To bring it back, delete the next line and the .nohk paragraphs. */
+[data-hanaki]{display:none!important}
 </style>
 <script>(function(){var d="en",l=d;try{l=localStorage.getItem("lang")||d}catch(e){}if(location.hash=="#zh")l="zh";if(location.hash=="#en")l="en";document.documentElement.className="l-"+l;document.documentElement.lang=l=="zh"?"zh-CN":"en"})();
 function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":"en";h.className="l-"+l;h.lang=l=="zh"?"zh-CN":"en";try{localStorage.setItem("lang",l)}catch(e){}}</script>
@@ -88,7 +90,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
 <nav><div class="wrap">
   <a class="logo" href="#"><i>SC</i>Shadow Cary</a>
   <div class="right">
-  <ul><li><a href="#projects"><span class="en">Projects</span><span class="zh">作品</span></a></li><li><a href="#sites"><span class="en">Sites</span><span class="zh">子站</span></a></li><li><a href="#about"><span class="en">About</span><span class="zh">关于</span></a></li><li><a href="https://github.com/xShadowMoon">GitHub</a></li></ul>
+  <ul><li><a href="#projects"><span class="en">Projects</span><span class="zh">作品</span></a></li><li data-hanaki><a href="#sites"><span class="en">Sites</span><span class="zh">子站</span></a></li><li><a href="#about"><span class="en">About</span><span class="zh">关于</span></a></li><li><a href="https://github.com/xShadowMoon">GitHub</a></li></ul>
   <button class="lang" onclick="toggleLang()"><span class="en">中文</span><span class="zh">EN</span></button>
   </div>
 </div></nav>
@@ -97,13 +99,15 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
   <span class="tag"><b></b><span class="en">Building things for fun</span><span class="zh">做点好玩的东西</span></span>
   <h1 class="en">Hi, I'm <span>Shadow Cary</span>.</h1>
   <h1 class="zh">你好，我是 <span>Shadow Cary</span>。</h1>
-  <p class="lead en">I build <em>chat bots, song archives, AI voice covers and small games</em> — mostly for the community around the VTuber Hanaki, and partly just because it's fun.</p>
-  <p class="lead zh">我做<em>聊天机器人、歌切合集、AI 翻唱和小游戏</em>。大多是给虚拟主播雾冬hanaki 的粉丝群做的，也有一部分纯粹是因为好玩。</p>
+  <p data-hanaki class="lead en">I build <em>chat bots, song archives, AI voice covers and small games</em> — mostly for the community around the VTuber Hanaki, and partly just because it's fun.</p>
+  <p data-hanaki class="lead zh">我做<em>聊天机器人、歌切合集、AI 翻唱和小游戏</em>。大多是给虚拟主播雾冬hanaki 的粉丝群做的，也有一部分纯粹是因为好玩。</p>
+  <p class="lead en nohk">I build <em>bots, small web tools and games</em>, mostly just because it's fun.</p>
+  <p class="lead zh nohk">我做<em>机器人、小网页工具和小游戏</em>，大多纯粹是因为好玩。</p>
   <div class="cta">
     <a class="btn primary" href="#projects"><span class="en">See my projects</span><span class="zh">看看作品</span></a>
-    <a class="btn" href="https://hanaki.shadowcary.com"><span class="en">Hanaki fan hub →</span><span class="zh">雾冬粉丝站 →</span></a>
+    <a class="btn" data-hanaki href="https://hanaki.shadowcary.com"><span class="en">Hanaki fan hub →</span><span class="zh">雾冬粉丝站 →</span></a>
   </div>
-  <div class="stats">
+  <div class="stats" data-hanaki>
     <div class="stat"><strong>159</strong><span class="en">collectible WSW cards</span><span class="zh">张 WSW 收集卡</span></div>
     <div class="stat"><strong>20+</strong><span class="en">bot commands</span><span class="zh">个机器人指令</span></div>
     <div class="stat"><strong>24/7</strong><span class="en">live-stream alerts</span><span class="zh">全天开播提醒</span></div>
@@ -116,7 +120,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
   <p class="sub"><span class="en">Things I've made and keep running.</span><span class="zh">做过、并且一直在运行的东西。</span></p>
   <div class="grid">
 
-    <article class="card big">
+    <article data-hanaki class="card big">
       <div class="thumb" style="background-image:url(img/wsw.webp)"><span class="badge">🟢 <span class="en">Live</span><span class="zh">运行中</span></span></div>
       <div class="body">
         <h3><span class="en">WSW — Card Gacha Bot</span><span class="zh">雾锁胃 · 卡池机器人</span></h3>
@@ -127,7 +131,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
       </div>
     </article>
 
-    <article class="card">
+    <article data-hanaki class="card">
       <div class="thumb" style="background-image:url(img/bot.webp)"><span class="badge">🟢 <span class="en">Live</span><span class="zh">运行中</span></span></div>
       <div class="body">
         <h3><span class="en">Hanaki Group Bot</span><span class="zh">QQ 群机器人</span></h3>
@@ -137,7 +141,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
       </div>
     </article>
 
-    <article class="card half">
+    <article data-hanaki class="card half">
       <div class="thumb art" style="background:linear-gradient(135deg,#1d2a4a,#3a2457)">🎤<span class="badge">🟢 <span class="en">Auto-updated</span><span class="zh">自动更新</span></span></div>
       <div class="body">
         <h3><span class="en">Hanaki Song Clips</span><span class="zh">歌切合集</span></h3>
@@ -148,7 +152,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
       </div>
     </article>
 
-    <article class="card half">
+    <article data-hanaki class="card half">
       <div class="thumb" style="background-image:url(img/live.webp)"><span class="badge"><span class="en">Tools</span><span class="zh">工具</span></span></div>
       <div class="body">
         <h3><span class="en">Live Clip &amp; Danmaku Tools</span><span class="zh">直播切片和弹幕助手</span></h3>
@@ -158,7 +162,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
       </div>
     </article>
 
-    <article class="card">
+    <article data-hanaki class="card">
       <div class="thumb art" style="background:linear-gradient(135deg,#2b1d3f,#162b3d)">🎧<span class="badge"><span class="en">Experiment</span><span class="zh">实验</span></span></div>
       <div class="body">
         <h3><span class="en">AI Voice Covers</span><span class="zh">AI 翻唱</span></h3>
@@ -179,7 +183,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
       </div>
     </article>
 
-    <article class="card">
+    <article data-hanaki class="card">
       <div class="thumb" style="background-image:url(img/tarot.webp)"><span class="badge"><span class="en">Feature</span><span class="zh">功能</span></span></div>
       <div class="body">
         <h3><span class="en">Fortune &amp; Tarot Cards</span><span class="zh">占卜和塔罗</span></h3>
@@ -193,7 +197,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
   </div>
 </div></section>
 
-<section id="sites"><div class="wrap">
+<section id="sites" data-hanaki><div class="wrap">
   <h2><span class="en">Sites under shadowcary.com</span><span class="zh">shadowcary.com 下的子站</span></h2>
   <p class="sub"><span class="en">Each project gets its own corner.</span><span class="zh">每个项目一个子站。</span></p>
   <div class="subs">
