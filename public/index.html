@@ -90,7 +90,7 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
 <nav><div class="wrap">
   <a class="logo" href="#"><i>SC</i>Shadow Cary</a>
   <div class="right">
-  <ul><li><a href="#projects"><span class="en">Projects</span><span class="zh">作品</span></a></li><li data-hanaki><a href="#sites"><span class="en">Sites</span><span class="zh">子站</span></a></li><li><a href="#about"><span class="en">About</span><span class="zh">关于</span></a></li><li><a href="https://github.com/xShadowMoon">GitHub</a></li></ul>
+  <ul><li><a href="#opensource"><span class="en">Open source</span><span class="zh">开源</span></a></li><li><a href="#projects"><span class="en">Projects</span><span class="zh">作品</span></a></li><li data-hanaki><a href="#sites"><span class="en">Sites</span><span class="zh">子站</span></a></li><li><a href="#about"><span class="en">About</span><span class="zh">关于</span></a></li><li><a href="https://github.com/xShadowMoon">GitHub</a></li></ul>
   <button class="lang" onclick="toggleLang()"><span class="en">中文</span><span class="zh">EN</span></button>
   </div>
 </div></nav>
@@ -114,6 +114,53 @@ function toggleLang(){var h=document.documentElement,l=h.className=="l-en"?"zh":
     <div class="stat"><strong>117</strong><span class="en">song clips archived</span><span class="zh">个歌切已收录</span></div>
   </div>
 </div></header>
+
+<section id="opensource"><div class="wrap">
+  <h2><span class="en">Open source</span><span class="zh">开源项目</span></h2>
+  <p class="sub"><span class="en">Tools I built for live streams and chat, now free for anyone to use.</span><span class="zh">给直播和聊天做的工具，现在开源，谁都可以拿去用。</span></p>
+  <div class="grid">
+    <article class="card big">
+      <div class="thumb" style="background-image:url(img/danmaku-board.webp)"><span class="badge">⭐ <span class="en">Open source · MIT</span><span class="zh">开源 · MIT</span></span></div>
+      <div class="body">
+        <h3><span class="en">Danmaku Board</span><span class="zh">弹幕姬 · 直播弹幕工作台</span></h3>
+        <p class="en">A self-hosted dashboard for Bilibili Live streamers: danmaku, gifts, Super Chats and guards in one customizable page, OBS overlays with 8 styles, a song request list, text-to-speech and a full archive of every stream. Has a demo mode, so you can try it without a live room.</p>
+        <p class="zh">给 B站主播自己跑的弹幕工作台：弹幕、礼物、SC、上舰都在一个可以自由排版的网页里，带 8 种样式的 OBS 弹幕层、点歌歌单、语音播报，每场直播自动存档。有演示模式，没有直播间也能先试。</p>
+        <div class="chips"><span>Python</span><span>aiohttp</span><span>OBS</span><span>PWA</span></div>
+        <a class="link" href="https://github.com/xShadowMoon/bili-danmaku-board"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上看 →</span></a>
+      </div>
+    </article>
+    <article class="card ">
+      <div class="thumb art" style="background:linear-gradient(135deg,#1d2a4a,#2b4a5e)">📣<span class="badge">⭐ <span class="en">Open source · MIT</span><span class="zh">开源 · MIT</span></span></div>
+      <div class="body">
+        <h3><span class="en">Live Push</span><span class="zh">开播推送</span></h3>
+        <p class="en">Watches Bilibili streamers and posts go-live, stream end, title changes, new videos, posts and reservations to QQ groups (OneBot / NapCat) and Discord. Retries failed sends and never re-announces after a restart.</p>
+        <p class="zh">盯着 B站主播，开播、下播、改标题、新视频、新动态、直播预约都推到 QQ 群（NapCat 等 OneBot 接口）和 Discord。发送失败会自动重试，重启也不会重复推送。</p>
+        <div class="chips"><span>Node.js</span><span>OneBot</span><span>Discord</span></div>
+        <a class="link" href="https://github.com/xShadowMoon/bili-live-push"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上看 →</span></a>
+      </div>
+    </article>
+    <article class="card half">
+      <div class="thumb art" style="background:linear-gradient(135deg,#3a2457,#1d2a4a)">💬<span class="badge">⭐ <span class="en">Open source · MIT</span><span class="zh">开源 · MIT</span></span></div>
+      <div class="body">
+        <h3><span class="en">Danmaku Helper</span><span class="zh">弹幕助手</span></h3>
+        <p class="en">Sends danmaku to a Bilibili live room on a schedule: timed reminders, thank-yous for gifts and follows, keyword replies, "have you sung this?" answers from your song list. Safe by default, with a shared queue, rate limits and auto-pause.</p>
+        <p class="zh">B站直播间自动发弹幕：定时提醒、感谢礼物和关注、关键词回复、从歌单回答「唱过吗」。默认很稳：统一排队、限速、出错自动暂停。</p>
+        <div class="chips"><span>Node.js</span><span>WebSocket</span></div>
+        <a class="link" href="https://github.com/xShadowMoon/bili-danmu-helper"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上看 →</span></a>
+      </div>
+    </article>
+    <article class="card half">
+      <div class="thumb art" style="background:linear-gradient(135deg,#1c3a4a,#2a2457)">🐟<span class="badge">⭐ <span class="en">Open source · MIT</span><span class="zh">开源 · MIT</span></span></div>
+      <div class="body">
+        <h3><span class="en">DeepSeek Persona Extension</span><span class="zh">DeepSeek 人设与记忆扩展</span></h3>
+        <p class="en">A Chrome / Edge extension that gives the DeepSeek web chat a fixed persona and a local memory. No API key and no server: everything stays in your browser, with one-click backup and restore.</p>
+        <p class="zh">给 DeepSeek 网页版加固定人设和本地记忆的浏览器扩展。不用 API Key、不用服务器，数据只存在自己的浏览器里，一键备份和恢复。</p>
+        <div class="chips"><span>Chrome extension</span><span>JavaScript</span></div>
+        <a class="link" href="https://github.com/xShadowMoon/deepseek-persona-extension"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上看 →</span></a>
+      </div>
+    </article>
+  </div>
+</div></section>
 
 <section id="projects"><div class="wrap">
   <h2><span class="en">Projects</span><span class="zh">作品</span></h2>
