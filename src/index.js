@@ -1,4 +1,4 @@
-// Routes hanaki.shadowcary.com to /hanaki/* static files; serves the song list from the laptop bot with a bundled fallback.
+// Routes hanaki.shadowcary.com to /hanaki/* and cici.shadowcary.com to /cici/* static files; serves the song list from the laptop bot with a bundled fallback.
 const SLIME = "https://xshadowmoon.github.io/slime-mimic/";
 const SONGS_JSON = "https://live.shadowcary.com/gequ.json";
 const COVER_RE = /^[0-9a-f]{20,}\.(png|jpe?g|webp|gif)$/i;
@@ -16,6 +16,12 @@ export default {
       if (url.pathname.startsWith("/songs/cover/")) return songCover(url.pathname.slice(13));
       const a = new URL(url);
       if (!url.pathname.startsWith("/fonts/")) a.pathname = "/hanaki" + url.pathname;
+      return env.ASSETS.fetch(new Request(a, request));
+    }
+    if (url.hostname.startsWith("cici.")) {
+      if (url.pathname === "/flashcards") return Response.redirect(url.origin + "/flashcards/", 301);
+      const a = new URL(url);
+      a.pathname = "/cici" + url.pathname;
       return env.ASSETS.fetch(new Request(a, request));
     }
     if (url.pathname === "/slime") return Response.redirect(url.origin + "/slime/", 301);

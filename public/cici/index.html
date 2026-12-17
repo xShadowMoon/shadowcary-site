@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bradbury 单元复习</title>
+<meta name="claude:search" content="An interactive review site for a Ray Bradbury unit covering Fahrenheit 451, A Sound of Thunder, There Will Come Soft Rains and The Pedestrian. Students read concept notes, story cards and take self-check quizzes on theme, tone, characterization, conflict, figurative language, allusion and Freytag's pyramid, with instant feedback. Like a study guide crossed with a quiz app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1c1917,#f3efe9);--mute:light-dark(#5f5952,#b3aba2);--line:light-dark(#e7e2dc,#33302c);--card:light-dark(#f7f4f0,#1e1b18);--fire:#b42318;--fire2:light-dark(#b42318,#ff7a59);--rain:light-dark(#1f6fb2,#7cc0f5);--ok:light-dark(#15803d,#5fd38a);--bad:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:var(--rain)}
+.zh{color:var(--mute);font-size:15px}
+header{background:var(--fire);color:#fff;padding:28px 16px 0}
+header .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:800;margin:0}
+header p{margin:6px 0 18px;opacity:.9;max-width:60ch}
+.w{max-width:1100px;margin:0 auto}
+nav{display:flex;gap:4px;overflow-x:auto;padding-top:6px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.85}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rain);outline-offset:2px}
+.fc-link{color:#fff;font-weight:700;background:rgba(0,0,0,.22);padding:10px 16px;border-radius:999px;text-decoration:none;margin-bottom:18px;white-space:nowrap}
+main{padding:28px 16px 60px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:.4em 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--line);margin:2px 4px 2px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--fire);border-color:var(--fire);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+textarea,select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select{width:auto;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;font-weight:500}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb{margin-top:10px;padding:12px;border-radius:10px;border-left:4px solid var(--rain);background:color-mix(in srgb,var(--rain) 9%,transparent)}
+.model{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.score{font-size:40px;font-weight:800;color:var(--fire2)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--fire2);transition:width .3s}
+.pyr{width:100%;max-width:520px;display:block;margin:0 auto 10px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ev select{width:100%}
+.ev.r select{border-color:var(--ok);border-width:2px}.ev.x select{border-color:var(--bad);border-width:2px}
+.toneword{margin:4px}
+.toneword.p{border-color:var(--ok)}.toneword.n{border-color:var(--bad)}.toneword.u{border-color:var(--rain)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.bins .card{min-height:120px}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0}
+.story h3{font-size:22px}
+.story .meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.warn{border-left:4px solid var(--fire2);padding:10px 14px;background:color-mix(in srgb,var(--fire2) 8%,transparent);border-radius:8px;margin:10px 0}
+@media(max-width:600px){.ev{grid-template-columns:1fr}.bins{grid-template-columns:1fr}header .top{grid-template-columns:1fr}.fc-link{justify-self:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w top">
+    <div>
+      <h1>Ray Bradbury 单元复习</h1>
+      <p>Fahrenheit 451 · A Sound of Thunder · There Will Come Soft Rains · The Pedestrian</p>
+    </div>
+    <a class="fc-link" href="flashcards/">单词闪卡 →</a>
+  </div>
+  <nav class="w" id="nav">
+    <a href="#learn">知识点</a>
+    <a href="#stories">四个故事</a>
+    <a href="#theme">主题句练习</a>
+    <a href="#tone">Tone 分类</a>
+    <a href="#plot">情节金字塔</a>
+    <a href="#quiz">综合测验</a>
+    <a href="#vocab">单词测验</a>
+  </nav>
+</header>
+<main class="w">
+
+<section id="s-learn">
+  <h2>考试要掌握的知识点</h2>
+  <p class="zh">点开每一项看讲解和例子。英文术语保持英文，方便直接用在考试答案里。</p>
+  <div class="grid" id="concepts"></div>
+</section>
+
+<section id="s-stories" hidden>
+  <h2>四个故事速览</h2>
+  <p class="zh">每个故事的情节、人物特征、tone、冲突、修辞和典故。</p>
+  <div class="grid" id="storycards"></div>
+</section>
+
+<section id="s-theme" hidden>
+  <h2>主题句练习 Thematic statements</h2>
+  <p class="zh">先自己写一句完整的主题句，再看参考答案对照。规则：完整句子、普遍适用（不提人物名）、不是一个词或短语、不要用 "you"、不要说教式 "should"。</p>
+  <div class="pills" id="themeStory"></div>
+  <div id="themeList"></div>
+</section>
+
+<section id="s-tone" hidden>
+  <h2>Tone 分类游戏</h2>
+  <p class="zh">Tone 必须是形容词（no nouns）。点一个词，再点它属于 Positive / Negative / Neutral。</p>
+  <div class="card"><div id="toneBank"></div>
+    <div class="row" style="margin-top:10px"><button data-bin="p">Positive</button><button data-bin="n">Negative</button><button data-bin="u">Neutral</button><span id="toneMsg" class="zh"></span></div>
+  </div>
+  <div class="bins"><div class="card"><h3>Positive</h3><div id="bin-p"></div></div><div class="card"><h3>Negative</h3><div id="bin-n"></div></div><div class="card"><h3>Neutral</h3><div id="bin-u"></div></div></div>
+  <div class="row" style="margin-top:12px"><button id="toneReset">重新开始</button></div>
+  <h3 style="margin-top:28px">每个故事的主要 tone</h3>
+  <div class="grid" id="toneStories"></div>
+</section>
+
+<section id="s-plot" hidden>
+  <h2>Freytag's pyramid 情节排序</h2>
+  <svg class="pyr" viewBox="0 0 520 170" role="img" aria-label="Freytag's pyramid">
+    <polyline points="10,150 110,150 260,30 410,150 510,150" fill="none" stroke="currentColor" stroke-width="3"/>
+    <g font-size="13" fill="currentColor" font-family="Archivo,sans-serif">
+      <text x="20" y="168">Exposition</text><text x="80" y="95">Rising action</text><text x="225" y="20" font-weight="700">Climax</text><text x="355" y="95">Falling action</text><text x="410" y="168">Resolution</text>
+    </g>
+  </svg>
+  <p class="zh">给每个情节选对应阶段，然后点"检查"。</p>
+  <div class="pills" id="plotStory"></div>
+  <div class="card"><div id="plotList"></div><div class="row" style="margin-top:12px"><button class="pri" id="plotCheck">检查</button><span id="plotMsg"></span></div></div>
+</section>
+
+<section id="s-quiz" hidden>
+  <h2>综合测验</h2>
+  <p class="zh">选择题，选完立刻看解析。可以按知识点筛选。</p>
+  <div class="pills" id="quizFilter"></div>
+  <div class="bar"><i id="quizBar"></i></div>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<section id="s-vocab" hidden>
+  <h2>单词测验</h2>
+  <p class="zh">看定义选单词，或看单词选定义。想翻卡片背单词请用 <a href="flashcards/">单词闪卡</a>。</p>
+  <div class="pills" id="vocabSet"></div>
+  <div class="row" style="margin-bottom:14px"><label for="vocabMode" class="zh">题型</label><select id="vocabMode"><option value="d2w">看定义 → 选单词</option><option value="w2d">看单词 → 选定义</option></select></div>
+  <div class="bar"><i id="vocabBar"></i></div>
+  <div class="card" id="vocabBox"></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let store={};try{store=JSON.parse(localStorage.getItem('cici-bradbury-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('cici-bradbury-v1',JSON.stringify(store))}catch(e){}};
+
+/* ---------- concepts ---------- */
+const CONCEPTS=[
+{t:"Theme 主题",d:"The universal message about life or human nature that the author wants readers to understand. It must be a complete sentence, not one word or a phrase.",zh:"主题 ≠ 话题。\"Technology\" 是话题；\"When people rely on technology for happiness, they lose real human connection.\" 才是主题句。",ex:["✗ Censorship（只是话题）","✗ Montag learns books are important.（提到人物，不普遍）","✓ When a society destroys knowledge, it also destroys people's ability to think for themselves."]},
+{t:"Tone 语气",d:"The author's attitude toward the subject or audience. Tone words are adjectives, never nouns.",zh:"写 ominous、bitter、nostalgic 这类形容词，不要写 fear、sadness 这种名词。Tone 是作者的态度，mood 是读者的感受。",ex:["✓ ominous, eerie, cautionary, critical, melancholy","✗ fear, warning, sadness（名词）"]},
+{t:"Characterization 人物塑造",d:"How an author reveals a character. Direct = the narrator tells you the trait. Indirect = you figure it out from STEAL: Speech, Thoughts, Effect on others, Actions, Looks.",zh:"性格特征（trait）是长期的，不要写临时情绪（angry, scared）或外貌（tall）。",ex:["Direct: \"Eckels was a coward.\"","Indirect: Clarisse asks Montag, \"Are you happy?\" → she is curious and perceptive."]},
+{t:"Inference 推断",d:"A logical conclusion based on clues in the text plus your own background knowledge.",zh:"公式：Text clues + What I know = Inference。答题时要能指出文本证据。",ex:["Clue: Five silhouettes are burned onto the west wall of the house.","Inference: The family was killed by a nuclear blast."]},
+{t:"Allusion 典故",d:"A reference to a well-known person, place, event, literary work, or work of art.",zh:"作者借用读者已知的东西来加深意义。",ex:["Soft Rains: Sara Teasdale's poem \"There Will Come Soft Rains\"","F451: the Bible (Ecclesiastes, Revelation), the phoenix, \"Dover Beach\", Latimer's words \"Play the man, Master Ridley\""]},
+{t:"Conflict 冲突",d:"The struggle between opposing forces. Internal: person vs. self. External: person vs. person, society, nature, technology, fate/supernatural.",zh:"答题时写清 internal/external + 具体类型，并说明是谁对抗谁。",ex:["F451: person vs. society (Montag vs. the book-burning society); also person vs. self","The Pedestrian: person vs. society"]},
+{t:"Figurative language 修辞",d:"Language that goes beyond the literal meaning: simile, metaphor, personification, hyperbole, imagery, onomatopoeia, symbolism.",zh:"Simile 用 like/as；metaphor 直接说 A 是 B；personification 让非人的东西有人的动作或感情。",ex:["Simile: the T-Rex's teeth like daggers","Personification: the house in Soft Rains \"tried to save itself\""]},
+{t:"Freytag's pyramid 情节结构",d:"Exposition → Rising action → Climax → Falling action → Resolution (denouement).",zh:"Exposition 介绍人物和背景；Rising action 冲突升级；Climax 转折点/最紧张时刻；Falling action 高潮后的后果；Resolution 结局。",ex:["去\"情节金字塔\"页练排序"]},
+];
+$('concepts').innerHTML=CONCEPTS.map(c=>`<div class="card"><h3>${c.t}</h3><p>${c.d}</p><p class="zh">${c.zh}</p><details><summary>例子</summary>${c.ex.map(e=>`<p>${esc(e)}</p>`).join('')}</details></div>`).join('');
+
+/* ---------- stories ---------- */
+const STORIES=[
+{id:"f451",t:"Fahrenheit 451",meta:"Novel · future America · Guy Montag",sum:"Firemen burn books in a society addicted to TV \"parlor walls\" and speed. Fireman Guy Montag meets curious teenager Clarisse, starts questioning his life, steals and reads books, turns against Captain Beatty, and escapes to join a group of exiles who memorize books.",
+chars:[["Guy Montag","curious / questioning","starts asking why books are burned and secretly reads them"],["Clarisse McClellan","inquisitive, nonconformist","asks \"Are you happy?\" and notices nature and people"],["Mildred","shallow, escapist","lives through the parlor walls and Seashell radios; overdoses on sleeping pills"],["Captain Beatty","manipulative, cynical","well-read but uses books to defend censorship"],["Faber","cautious, wise","retired professor who helps Montag through the earpiece"]],
+tone:"ominous, cautionary, critical",toneWhy:"Bradbury warns readers about a future where people give up thinking. (\"Restorative\" is not the main tone.)",
+conflict:"External: person vs. society — Montag against the book-burning government. Also internal (person vs. self) as he struggles with his doubts.",
+fig:["\"It was a pleasure to burn.\" — opening line, irony/imagery","The Mechanical Hound described like a deadly animal — metaphor/personification","Phoenix — symbol of rebirth after destruction","Fire — symbol of destruction at first, warmth and renewal at the end"],
+allu:["The Bible (Ecclesiastes and Revelation) memorized by Montag","\"Play the man, Master Ridley…\" — Latimer's words as the woman burns with her books","\"Dover Beach\" by Matthew Arnold — Montag reads it to Mildred's friends","The phoenix (Beatty's symbol; Granger's speech)"]},
+{id:"thunder",t:"A Sound of Thunder",meta:"Short story · 2055 · time travel",sum:"Eckels pays Time Safari, Inc. $10,000 to travel back 60 million years and shoot a Tyrannosaurus rex. Guide Travis warns him never to leave the floating Path. Terrified by the dinosaur, Eckels runs off the Path. Back in 2055, spelling and the election result have changed; a crushed butterfly is on Eckels's boot. Travis raises his gun — a sound of thunder.",
+chars:[["Eckels","cowardly, arrogant / conceited","brags at first, then panics and steps off the Path"],["Travis","strict, responsible","explains the rules seriously; furious at Eckels's mistake"],["Lesperance","calm, knowledgeable","explains how they chose a T-Rex that was about to die anyway"]],
+tone:"suspenseful, ominous, cautionary",toneWhy:"Tension builds as the T-Rex appears; the ending warns about small actions with huge consequences.",
+conflict:"External: person vs. nature (Eckels vs. the T-Rex) and person vs. person (Travis vs. Eckels at the end). Internal: Eckels vs. his own fear.",
+fig:["T-Rex \"came on great oiled, resilient, striding legs\" — imagery","Teeth like daggers — simile","The butterfly — symbol of how small actions change everything (the \"butterfly effect\")","\"A sound of thunder\" — the gunshot; title has double meaning"],
+allu:["Time Safari ad and the election (Keith vs. Deutscher) — reflects fears of dictatorship in Bradbury's time"]},
+{id:"rains",t:"There Will Come Soft Rains",meta:"Short story · August 4, 2026 · Allendale, California",sum:"An automated house keeps cooking, cleaning and reading on schedule, but the family is gone — their silhouettes are burned onto the wall by a nuclear blast. The dog dies and robot mice clean it up. At night a tree branch smashes a window, a bottle of cleaning solvent spills on the stove, and fire destroys the house. At dawn, one wall still announces the date.",
+chars:[["The house","persistent, mechanical, oblivious","keeps doing its routine with no people to serve"],["The fire","relentless, destructive","personified as clever and unstoppable as it eats the house"],["The dog","loyal","comes home looking for the family, then dies"]],
+tone:"eerie, detached, ironic, melancholy",toneWhy:"The calm, objective narration of a dead world is unsettling; the cheerful house contrasts with total destruction.",
+conflict:"External: technology vs. nature — the house against the fire (no human characters). Overall: humanity's technology vs. its own self-destruction.",
+fig:["The house is personified throughout (it \"tried to save itself\")","The fire is personified as a clever enemy","Silhouettes on the wall — imagery and symbol of lost humanity","\"Today is August 5, 2026\" repeated — irony"],
+allu:["Sara Teasdale's poem \"There Will Come Soft Rains\" (1918), read aloud for Mrs. McClellan: nature would not care if humans destroyed themselves"]},
+{id:"ped",t:"The Pedestrian",meta:"Short story · A.D. 2053 · Leonard Mead",sum:"Leonard Mead loves walking alone at night through a silent city where everyone stays inside watching TV screens. The city's only police car — with no driver — stops him. Because he is a writer (no one reads anymore), unmarried, has no viewing screen, and just walks, he is arrested and taken to the Psychiatric Center for Research on Regressive Tendencies.",
+chars:[["Leonard Mead","independent, nonconformist, imaginative","walks for pleasure and enjoys nature while everyone else watches screens"],["The police car","cold, mechanical","questions Mead without any human inside; has no understanding"]],
+tone:"eerie, lonely, ominous, critical",toneWhy:"The empty, tomb-like city and the robotic arrest feel unsettling; Bradbury criticizes a screen-obsessed society.",
+conflict:"External: person vs. society — Mead's individuality against a conforming society. (Also person vs. technology: Mead vs. the robotic police car.)",
+fig:["Walking through the city compared to walking through a graveyard — simile","Houses described like tombs — metaphor","Mead's lit house — symbol of individuality and warmth","\"Regressive tendencies\" — irony: the only human behavior is treated as mental illness"],
+allu:["None major; the setting itself is a warning about TV culture of the 1950s"]},
+];
+$('storycards').innerHTML=STORIES.map(s=>`<div class="card story"><h3>${s.t}</h3><div class="meta">${s.meta}</div><p>${s.sum}</p>
+<details><summary>Characters & traits</summary><dl>${s.chars.map(c=>`<dt>${c[0]}: <span style="color:var(--fire2)">${c[1]}</span></dt><dd>${c[2]}</dd>`).join('')}</dl></details>
+<details><summary>Tone</summary><p><b>${s.tone}</b></p><p class="zh">${s.toneWhy}</p></details>
+<details><summary>Conflict</summary><p>${s.conflict}</p></details>
+<details><summary>Figurative language & symbols</summary>${s.fig.map(f=>`<p>${esc(f)}</p>`).join('')}</details>
+<details><summary>Allusions</summary>${s.allu.map(f=>`<p>${esc(f)}</p>`).join('')}</details></div>`).join('');
+
+/* ---------- theme practice ---------- */
+const THEMES={
+f451:[["Technology","When people let technology replace real conversation and thought, they lose genuine human connection and happiness."],["Book banning","Burning books cannot destroy ideas, because people who value knowledge will always find ways to preserve it."],["Distraction","Constant entertainment can keep people from facing their own unhappiness and from questioning the world around them."],["Conformity","A society that forces everyone to think alike sacrifices individuality and true happiness."],["Censorship","When those in power control what people read, they also control what people are able to think."]],
+thunder:[["Choice","A single careless choice can have consequences far greater than anyone expects."],["Technology","Powerful technology requires responsibility, because careless use of it can cause damage that cannot be undone."],["Consequences","Even the smallest action can ripple outward and change the future in unexpected ways."],["Actions","Fear and arrogance do not excuse people from the harm their actions cause."],["Nature","Nature is so delicate and interconnected that human interference can disrupt everything."]],
+rains:[["Technology","Technology can serve people perfectly, but it cannot save humanity from its own destructive choices."],["Nature","Nature will continue and reclaim the earth whether or not humans survive."],["Consequences","The weapons humans create can lead to their own extinction."],["War","War can wipe out everything humans have built, leaving only empty machines behind."],["Humanity","Without people, even the most advanced creations lose all meaning."]],
+ped:[["Individuality","People who think and act independently are often seen as a threat by a society that values sameness."],["Distraction","When people let screens consume their lives, they lose touch with the real world and with each other."],["Conformity","A society that punishes anyone who is different becomes empty and lifeless."],["Nature","People who stop experiencing nature lose a source of peace and wonder."],["Isolation","A society obsessed with technology leaves those who live differently completely alone."]]};
+store.th=store.th||{};
+let themeCur='f451';
+const pills=(el,items,cur,fn)=>{el.innerHTML=items.map(([k,l])=>`<button data-k="${k}" class="${k===cur?'on':''}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.k)}};
+const storyPills=STORIES.map(s=>[s.id,s.t]);
+function checkTheme(txt){
+  const t=txt.trim(),tips=[];
+  if(t.split(/\s+/).length<7)tips.push("太短了，主题句应该是一个完整的句子（主语 + 谓语 + 观点）。");
+  if(/\b(montag|clarisse|mildred|beatty|faber|eckels|travis|lesperance|leonard|mead|house)\b/i.test(t))tips.push("提到了具体人物或故事里的东西。主题要普遍适用，换成 people / society / humans。");
+  if(/\byou\b/i.test(t))tips.push("避免用 \"you\"，用 people / a person。");
+  if(/\bshould\b/i.test(t))tips.push("避免用 should 说教，直接陈述道理。");
+  if(t&&!/[.!]$/.test(t))tips.push("记得句号结尾，写成完整句子。");
+  return tips.length?tips:["格式看起来不错！对照下面的参考答案，看看意思是否接近。"];
+}
+function renderTheme(){
+  $('themeList').innerHTML=THEMES[themeCur].map(([topic,model],i)=>{const k=themeCur+i;return `<div class="card" style="margin-bottom:14px"><h3>${topic}</h3>
+  <textarea id="th-${k}" rows="2" placeholder="Write a complete thematic statement about ${topic.toLowerCase()}…">${esc(store.th[k]||'')}</textarea>
+  <div class="row" style="margin-top:8px"><button class="pri" data-c="${k}" data-i="${i}">检查 + 看参考答案</button></div><div id="tf-${k}"></div></div>`}).join('');
+}
+$('themeList').addEventListener('input',e=>{if(e.target.id?.startsWith('th-')){store.th[e.target.id.slice(3)]=e.target.value;save()}});
+$('themeList').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const k=b.dataset.c;const tips=checkTheme($('th-'+k).value);
+  $('tf-'+k).innerHTML=`<div class="fb">${tips.map(x=>`<div>${x}</div>`).join('')}</div><div class="fb model"><b>Sample answer:</b> ${esc(THEMES[themeCur][b.dataset.i][1])}</div>`});
+pills($('themeStory'),storyPills,themeCur,k=>{themeCur=k;renderTheme()});renderTheme();
+
+/* ---------- tone game ---------- */
+const TONEW={p:["cheerful","hopeful","lively","passionate","optimistic","playful","admiring","whimsical","enthusiastic","nostalgic"],n:["ominous","bitter","gloomy","sarcastic","critical","melancholy","eerie","cynical","foreboding","hostile"],u:["objective","informative","matter-of-fact","formal","detached","straightforward","reflective","factual","impartial","instructive"]};
+let toneSel=null,toneLeft=[];
+function toneInit(){toneLeft=shuffle(Object.entries(TONEW).flatMap(([b,ws])=>ws.map(w=>({w,b}))));toneSel=null;['p','n','u'].forEach(b=>$('bin-'+b).innerHTML='');$('toneMsg').textContent='';drawTone()}
+function drawTone(){$('toneBank').innerHTML=toneLeft.length?toneLeft.map((x,i)=>`<button class="toneword${toneSel===i?' pri':''}" data-i="${i}">${x.w}</button>`).join(''):'<p><b>全部分类完成！</b></p>'}
+$('toneBank').onclick=e=>{const b=e.target.closest('button');if(!b)return;toneSel=+b.dataset.i;drawTone()};
+document.querySelectorAll('[data-bin]').forEach(btn=>btn.onclick=()=>{if(toneSel==null){$('toneMsg').textContent='先点一个词';return}
+  const x=toneLeft[toneSel],g=btn.dataset.bin;
+  if(x.b===g){toneLeft.splice(toneSel,1);$('bin-'+g).insertAdjacentHTML('beforeend',`<span class="tag">${x.w}</span>`);$('toneMsg').textContent='✓ 正确';}
+  else $('toneMsg').textContent=`✗ "${x.w}" 不是 ${btn.textContent}，再想想`;
+  toneSel=null;drawTone()});
+$('toneReset').onclick=toneInit;toneInit();
+$('toneStories').innerHTML=STORIES.map(s=>`<div class="card"><h3>${s.t}</h3><p><b>${s.tone}</b></p><p class="zh">${s.toneWhy}</p></div>`).join('');
+
+/* ---------- plot ---------- */
+const STAGES=["Exposition","Rising action","Climax","Falling action","Resolution"];
+const PLOT={
+f451:["Montag, a fireman who enjoys burning books, meets his curious neighbor Clarisse, who asks if he is happy.","Mildred overdoses, a woman chooses to burn with her books, and Montag secretly reads stolen books and seeks help from Faber.","Montag turns his flamethrower on Captain Beatty and kills him.","Montag flees the city, escapes the Mechanical Hound, and floats down the river.","Montag joins Granger's book people; the city is bombed, and they set out to rebuild."],
+thunder:["Eckels pays Time Safari, Inc. to hunt a T-Rex, and Travis explains the rule: never step off the Path.","The group travels back 60 million years; the huge T-Rex appears and Eckels becomes terrified.","Eckels panics and stumbles off the Path into the mud.","Back in 2055, the sign's spelling has changed, Deutscher has won the election, and Eckels finds a crushed butterfly on his boot.","Travis raises his rifle, and there is a sound of thunder."],
+rains:["In August 2026, an automated house in Allendale, California, runs its morning routine although no one is home.","The house cooks, cleans and reads; burned silhouettes reveal the family died in a nuclear blast; the family dog dies.","A tree branch smashes the kitchen window, solvent spills on the stove, and fire spreads while the house fights back.","The house collapses as its voices die out one by one.","At dawn, one wall stands, repeating: \"Today is August 5, 2026.\""],
+ped:["In A.D. 2053, Leonard Mead walks alone at night through a silent city where everyone watches TV screens.","A lone robotic police car stops Mead and questions him about his job, his walking and his lack of a viewing screen.","The car orders Mead into the back seat — he is being arrested for walking.","The car drives past Mead's house, the only one with its lights on.","Mead is taken to the Psychiatric Center for Research on Regressive Tendencies, and the city is silent again."]};
+let plotCur='f451',plotOrder=[];
+function renderPlot(){plotOrder=shuffle([0,1,2,3,4]);$('plotMsg').textContent='';
+  $('plotList').innerHTML=plotOrder.map(i=>`<div class="ev" data-i="${i}"><div>${esc(PLOT[plotCur][i])}</div><select aria-label="stage"><option value="">选择阶段…</option>${STAGES.map((s,j)=>`<option value="${j}">${s}</option>`).join('')}</select></div>`).join('')}
+$('plotCheck').onclick=()=>{let ok=0;document.querySelectorAll('#plotList .ev').forEach(r=>{const v=r.querySelector('select').value;const good=v!==''&&+v===+r.dataset.i;r.classList.toggle('r',good);r.classList.toggle('x',!good);if(good)ok++});
+  $('plotMsg').innerHTML=ok===5?'<b style="color:var(--ok)">5/5 全对！</b>':`${ok}/5 正确，红框的再改改`};
+pills($('plotStory'),storyPills,plotCur,k=>{plotCur=k;renderPlot()});renderPlot();
+
+/* ---------- quiz ---------- */
+const Q=[
+["theme","Which of these is a complete thematic statement?",["Censorship","Montag realizes books matter.","When people are not allowed to read freely, they lose the ability to think for themselves.","You should read books."],2,"主题句必须完整、普遍、不提人物，也不说教。"],
+["theme","Which theme best fits \"A Sound of Thunder\"?",["Dinosaurs are dangerous.","Small actions can have enormous, unpredictable consequences.","Time travel","Eckels should have listened to Travis."],1,"蝴蝶被踩死改变了整个未来——小行为，大后果。"],
+["theme","Which theme best fits \"There Will Come Soft Rains\"?",["Houses need fire alarms.","Nature will go on even if humanity destroys itself.","Technology is always helpful.","Dogs are loyal."],1,"Teasdale 的诗和故事都在说：人类灭亡后自然照样继续。"],
+["theme","Which theme best fits \"The Pedestrian\"?",["Walking is good exercise.","A society that values conformity treats individuals as threats.","Police cars should have drivers.","Television"],1,"Mead 只是散步就被当成精神病——社会把个性当威胁。"],
+["tone","Which is a correct way to name a tone?",["fear","warning","ominous","sadness"],2,"Tone 要用形容词。fear、warning、sadness 都是名词。"],
+["tone","The best word for the predominant tone of Fahrenheit 451 is…",["cheerful","ominous / cautionary","restorative","neutral"],1,"整本书是对未来社会的警告，tone 偏 ominous / cautionary。"],
+["tone","The calm, matter-of-fact narration of a dead house in \"There Will Come Soft Rains\" creates a tone that is…",["eerie and detached","joyful and lively","sarcastic","romantic"],0,"平静的叙述和毁灭的场景对比，让人毛骨悚然。"],
+["char","\"Eckels was a coward\" is an example of…",["indirect characterization","direct characterization","allusion","inference"],1,"作者直接告诉你性格 = direct。"],
+["char","Clarisse asks Montag, \"Are you happy?\" This reveals her trait through…",["direct characterization","indirect characterization (speech)","conflict","exposition"],1,"通过她说的话推断她好奇、有洞察力 = indirect（STEAL 中的 Speech）。"],
+["char","Which is a character TRAIT, not a temporary emotion?",["scared","angry","curious","tall"],2,"scared/angry 是暂时情绪，tall 是外貌。curious 是长期性格。"],
+["char","Which trait best describes Mildred?",["rebellious","shallow / escapist","brave","curious"],1,"她沉迷 parlor walls 和 Seashell，逃避真实情感。"],
+["char","Which trait best describes Leonard Mead?",["conformist","independent / nonconformist","lazy","violent"],1,"他拒绝看屏幕、坚持夜里散步，是非从众者。"],
+["conflict","The primary conflict in Fahrenheit 451 is…",["person vs. nature","person vs. society","person vs. fate","technology vs. nature"],1,"Montag 对抗焚书的社会。他内心也有挣扎（person vs. self），但主线是 vs. society。"],
+["conflict","In \"There Will Come Soft Rains\", the house fighting the fire is best described as…",["person vs. person","technology vs. nature","person vs. self","person vs. society"],1,"故事里没有活人——是科技（房子）对抗自然（火、风、树枝）。"],
+["conflict","The primary conflict in \"The Pedestrian\" is…",["person vs. society","person vs. nature","person vs. self","person vs. fate"],0,"Mead 的个性 vs. 从众的社会。"],
+["conflict","Eckels facing the T-Rex is an example of…",["person vs. nature","person vs. society","person vs. technology","person vs. person"],0,"人 vs. 自然（恐龙）。结尾 Travis vs. Eckels 是 person vs. person。"],
+["infer","Five silhouettes are burned onto the west wall of the house. You can infer that…",["the family painted the wall","the family was killed by a nuclear blast","the family moved away","the house is new"],1,"人影被\"烧\"在墙上 + 你对核爆的了解 → 推断出家人死于核爆。"],
+["infer","Only one police car is left in the city in \"The Pedestrian\". What can you infer?",["Crime is high.","Almost no one goes outside anymore, so there is almost no crime.","The city is poor.","Police are on strike."],1,"大家都在家看屏幕，街上没人，所以几乎没犯罪。"],
+["infer","When the travelers return, the sign's spelling has changed and Deutscher won the election. You infer that…",["Travis was joking","Eckels's mistake changed the future","the sign was old","nothing happened"],1,"踩死蝴蝶改变了历史。"],
+["allusion","The poem read by the house for Mrs. McClellan is an allusion to…",["Shakespeare","Sara Teasdale's \"There Will Come Soft Rains\"","the Bible","\"Dover Beach\""],1,"标题和诗都来自 Sara Teasdale 1918 年的诗。"],
+["allusion","Montag memorizing parts of Ecclesiastes is an allusion to…",["the Bible","Greek mythology","a TV show","Shakespeare"],0,"Ecclesiastes 是《圣经》的一卷。"],
+["allusion","The phoenix in Fahrenheit 451 alludes to a mythical bird that…",["never dies","burns and is reborn from its ashes","brings rain","guards books"],1,"凤凰浴火重生——象征文明被毁后重建。"],
+["fig","\"The T-Rex's teeth were like daggers\" is a…",["metaphor","simile","personification","allusion"],1,"用 like 做比较 = simile。"],
+["fig","\"The house tried to save itself\" is an example of…",["simile","hyperbole","personification","onomatopoeia"],2,"房子被赋予人的意图 = personification。"],
+["fig","Describing the houses in \"The Pedestrian\" as tombs is a…",["metaphor","simile","allusion","hyperbole"],0,"不用 like/as，直接说房子是坟墓 = metaphor。"],
+["fig","In \"A Sound of Thunder\", the crushed butterfly symbolizes…",["beauty","how a tiny action can change everything","freedom","the T-Rex"],1,"butterfly effect：微小改变引发巨大后果。"],
+["plot","Montag killing Captain Beatty is part of the…",["exposition","rising action","climax","resolution"],2,"转折点——Montag 彻底与社会决裂。"],
+["plot","Leonard Mead being taken to the Psychiatric Center is the…",["exposition","rising action","climax","resolution"],3,"故事的结局 = resolution。"],
+["plot","The part of the plot that introduces characters and setting is the…",["exposition","climax","falling action","resolution"],0,"Exposition = 背景介绍。"],
+];
+const QCATS=[["all","全部"],["theme","Theme"],["tone","Tone"],["char","Characterization"],["conflict","Conflict"],["infer","Inference"],["allusion","Allusion"],["fig","Figurative"],["plot","Plot"]];
+let qs=[],qi=0,qScore=0,qAns=false;
+function quizStart(cat){qs=shuffle(Q.filter(q=>cat==='all'||q[0]===cat)).map(q=>{const o=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));return{q:q[1],o,why:q[4]}});qi=0;qScore=0;quizDraw()}
+function quizDraw(){$('quizBar').style.width=(qi/qs.length*100)+'%';
+  if(qi>=qs.length){const p=Math.round(qScore/qs.length*100);$('quizBox').innerHTML=`<div class="score">${qScore} / ${qs.length}</div><p>${p>=90?'太棒了！':p>=70?'不错，再复习一下错题对应的知识点。':'多看看"知识点"和"四个故事"页，再来一次。'}</p><button class="pri" id="qAgain">再来一次</button>`;$('qAgain').onclick=()=>quizStart(curCat);return}
+  const c=qs[qi];qAns=false;
+  $('quizBox').innerHTML=`<p class="zh">第 ${qi+1} / ${qs.length} 题 · 得分 ${qScore}</p><h3>${esc(c.q)}</h3>${c.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.t)}</button>`).join('')}<div id="qFb"></div>`}
+$('quizBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!qAns){qAns=true;const c=qs[qi],o=c.o[+b.dataset.i];if(o.ok)qScore++;
+  $('quizBox').querySelectorAll('.opt').forEach((x,i)=>{if(c.o[i].ok)x.classList.add('right');else if(x===b)x.classList.add('wrong');x.disabled=true});
+  $('qFb').innerHTML=`<div class="fb ${o.ok?'model':''}"><b>${o.ok?'✓ 正确':'✗ 不对'}</b> — ${esc(c.why)}</div><div class="row" style="margin-top:10px"><button class="pri" id="qNext">下一题</button></div>`;$('qNext').focus()}
+  if(e.target.id==='qNext'){qi++;quizDraw()}});
+let curCat='all';pills($('quizFilter'),QCATS,curCat,k=>{curCat=k;quizStart(k)});quizStart('all');
+
+/* ---------- vocab quiz ---------- */
+const V={
+thunder:["Sound of Thunder",[["undulate","v. to move in a wavelike motion"],["sheath","n./v. a case or a covering; to sheathe"],["subliminal","adj. affecting your mind in a way that you are not conscious of"],["revoke","v. to take back or withdraw"],["infinitesimal","adj. exceedingly small, minute"],["taint","n./v. a trace of something bad; to infect, contaminate, corrupt, spoil"],["finicky","adj. picky about one's needs or requirements; fussy"],["stagnant","adj. not flowing or running; stale or foul from standing; inactive"],["correlate","v. if two or more facts or ideas correlate, they are closely connected to each other"],["resilient","adj. springing back; able to become strong again after a difficult situation; returning to the original form after being bent"]]],
+ped:["The Pedestrian",[["illuminate","v. to fill a place with light"],["regress","v. to go back to an earlier and worse condition, or a less developed way of behaving"],["specimen","n. a small amount taken to be tested or examined; a single example of something"],["ceaseless","adj. happening for a long time without stopping"],["intermittent","adj. stopping and starting often and for short periods; sporadic"],["ebb","v. to gradually decrease"],["jockey","v. to compete strongly to get into the best position or get the most power"],["revue","n. a theater show with songs, dances, and jokes about recent events"],["metallic","adj. metal-like"],["incense","v. to make someone very angry"]]],
+rains:["Soft Rains",[["oblivious","adj. unaware; unmindful"],["tremulous","adj. trembling; nervous; timid; fearful"],["whim","n. a sudden or odd notion or desire"],["solvent","n. a substance that dissolves another substance"],["sublime","adj. supreme; inspiring awe; so beautiful and good that it affects you deeply"],["cavort","v. to behave in a high-spirited, festive way; to jump or dance around playfully"],["shrapnel","n. small pieces of metal from a bomb or bullet scattered when it explodes"],["scathing","adj. bitterly severe, as a remark; harmful, searing"],["preoccupy","v. to absorb or engross to the exclusion of other things"],["capillary","n. one of the minute blood vessels"]]]};
+let vSet='all',vq=[],vi=0,vScore=0,vAns=false;
+const vPool=()=>vSet==='all'?Object.values(V).flatMap(x=>x[1]):V[vSet][1];
+function vStart(){const p=vPool();vq=shuffle(p).map(w=>({w,o:shuffle([w,...shuffle(p.filter(x=>x!==w)).slice(0,3)])}));vi=0;vScore=0;vDraw()}
+function vDraw(){$('vocabBar').style.width=(vi/vq.length*100)+'%';const m=$('vocabMode').value;
+  if(vi>=vq.length){store.vbest=Math.max(store.vbest||0,vScore);save();$('vocabBox').innerHTML=`<div class="score">${vScore} / ${vq.length}</div><p>${vScore===vq.length?'全对！':'错的词去闪卡里多翻几遍。'}</p><div class="row"><button class="pri" id="vAgain">再来一次</button><a href="flashcards/">去单词闪卡 →</a></div>`;$('vAgain').onclick=vStart;return}
+  const c=vq[vi];vAns=false;
+  $('vocabBox').innerHTML=`<p class="zh">第 ${vi+1} / ${vq.length} 题 · 得分 ${vScore}</p><h3>${esc(m==='d2w'?c.w[1]:c.w[0])}</h3>${c.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(m==='d2w'?o[0]:o[1])}</button>`).join('')}<div id="vFb"></div>`}
+$('vocabBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!vAns){vAns=true;const c=vq[vi],o=c.o[+b.dataset.i],ok=o===c.w;if(ok)vScore++;
+  $('vocabBox').querySelectorAll('.opt').forEach((x,i)=>{if(c.o[i]===c.w)x.classList.add('right');else if(x===b)x.classList.add('wrong');x.disabled=true});
+  $('vFb').innerHTML=`<div class="fb ${ok?'model':''}"><b>${ok?'✓ 正确':'✗ 不对'}</b> — <b>${esc(c.w[0])}</b>: ${esc(c.w[1])}</div><div class="row" style="margin-top:10px"><button class="pri" id="vNext">下一题</button></div>`;$('vNext').focus()}
+  if(e.target.id==='vNext'){vi++;vDraw()}});
+$('vocabMode').onchange=vStart;
+pills($('vocabSet'),[["all","全部 30 个"],...Object.entries(V).map(([k,v])=>[k,v[0]])],vSet,k=>{vSet=k;vStart()});vStart();
+
+/* ---------- routing ---------- */
+const VIEWS=["learn","stories","theme","tone","plot","quiz","vocab"];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'learn';VIEWS.forEach(x=>$('s-'+x).hidden=x!==v);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+}
+</script>
+</body>
+</html>

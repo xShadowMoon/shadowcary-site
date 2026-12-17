@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bradbury 单词闪卡</title>
+<meta name="claude:search" content="Interactive vocabulary flashcards for three Ray Bradbury short stories: A Sound of Thunder, The Pedestrian and There Will Come Soft Rains. Tap a card to flip between the English word and its definition with a Chinese gloss, filter by story, shuffle, hear pronunciation and mark words as known. Big single card on a deep indigo field with a lime accent, like a study app such as Quizlet or Anki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#24266b;--bg2:#1b1c52;--ink:#f3f2ff;--dim:#b9b8e6;--card:#fffdf7;--cink:#191a3d;--acc:#d7ff3a;--hot:#ff6b5b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(16px,4vw) 40px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+h1{font:800 clamp(32px,6vw,48px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:6px 0 0;font-size:15px}
+.stat{font-size:15px;color:var(--dim);text-align:right}
+.stat b{color:var(--acc);font:800 30px/1 Fraunces,Georgia,serif;display:block}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tabs button{flex:none}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4b4d9c;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a1b3a;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.bar{height:6px;background:#3a3c86;border-radius:6px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.stage{perspective:1400px}
+.card{position:relative;height:clamp(300px,52vh,420px);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);color:var(--cink);border-radius:22px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;box-shadow:0 18px 0 -6px var(--bg2),0 30px 60px rgba(0,0,0,.35)}
+.back{transform:rotateY(180deg)}
+.tag{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#62638f}
+.tag .k{color:#1b7a3c;font-weight:700}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.word{font:800 clamp(38px,9vw,68px)/1.05 Fraunces,Georgia,serif;margin:0;overflow-wrap:anywhere}
+.pos{font-style:italic;color:#62638f;font-size:17px}
+.def{font-size:clamp(17px,2.6vw,21px);line-height:1.5;margin:0;max-width:34em}
+.zh{font-size:clamp(17px,2.6vw,20px);font-weight:700;color:#c2392b;margin:0}
+.hint{font-size:14px;color:#8a8bb0;text-align:center}
+.say{align-self:center;min-height:40px;border-color:#d6d5ea;color:var(--cink);display:inline-flex;align-items:center;gap:6px}
+.say svg{width:18px;height:18px}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:26px}
+.nav .no{border-color:var(--hot);color:#ffd2cc}
+.nav .yes{background:var(--acc);border-color:var(--acc);color:#1a1b3a;font-weight:700}
+.nav .arr{width:52px;padding:0;font-size:20px}
+.empty{background:var(--card);color:var(--cink);border-radius:22px;padding:40px 24px;text-align:center}
+.empty h2{font:800 30px/1.1 Fraunces,Georgia,serif;margin:0 0 8px}
+.keys{font-size:13px;color:var(--dim);text-align:center;margin-top:14px}
+section.list{margin-top:44px}
+section.list h2{font:800 26px/1.1 Fraunces,Georgia,serif;margin:0 0 12px}
+.grp{margin-bottom:22px}
+.grp h3{font-size:16px;color:var(--acc);margin:0 0 8px}
+.row{display:grid;grid-template-columns:28px minmax(0,9em) minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid #3a3c86;font-size:15px}
+.row .w{font-weight:700}
+.row .w small{font-weight:400;color:var(--dim);font-style:italic;margin-left:4px}
+.row .d span{color:#ffb3a8;display:block}
+.row .c{color:var(--acc);font-weight:700}
+@media(max-width:560px){.row{grid-template-columns:24px minmax(0,1fr)}.row .d{grid-column:2}.nav{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto}.nav .arr{width:44px}}
+@media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <a href="../" style="display:inline-block;margin-bottom:6px;color:inherit;opacity:.75;font-size:14px">← 返回复习主页</a>
+      <h1>Bradbury 单词闪卡</h1>
+      <p class="sub">点卡片翻面 · 认识就点「会了」，不熟就点「再练」</p>
+    </div>
+    <div class="stat"><b id="known">0 / 30</b>已掌握</div>
+  </header>
+
+  <div class="tabs" id="tabs" role="group" aria-label="按故事筛选"></div>
+  <div class="tools">
+    <button id="shuffle" type="button">打乱顺序</button>
+    <button id="only" type="button" aria-pressed="false">只练没掌握的</button>
+    <button id="dir" type="button" aria-pressed="false">反向：看释义猜单词</button>
+    <button id="zhbtn" type="button" aria-pressed="true">显示中文</button>
+    <button id="reset" type="button">清空进度</button>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div id="area"></div>
+  <p class="keys">键盘：空格翻面 · ← → 切换 · ↑ 会了 · ↓ 再练　手机：左右滑动切换</p>
+
+  <section class="list">
+    <h2>全部单词</h2>
+    <div id="list"></div>
+  </section>
+</div>
+
+<script>
+{
+const SETS=[
+ {id:'thunder',name:'A Sound of Thunder'},
+ {id:'ped',name:'The Pedestrian'},
+ {id:'rains',name:'There Will Come Soft Rains'}
+];
+const W=[
+ ['thunder','undulate','v.','to move in a wavelike motion','波动；起伏'],
+ ['thunder','sheath','n. / v.','a case or a covering; to sheathe','（刀、剑的）鞘，护套；把…插入鞘中'],
+ ['thunder','subliminal','adj.','affecting your mind in a way that you are not conscious of','潜意识的；下意识的'],
+ ['thunder','revoke','v.','to take back or withdraw','撤销；收回；废除'],
+ ['thunder','infinitesimal','adj.','exceedingly small, minute','极其微小的；无穷小的'],
+ ['thunder','taint','n. / v.','a trace of something bad; to infect, to contaminate, to corrupt, to spoil','污点，坏的痕迹；污染，玷污，腐蚀'],
+ ['thunder','finicky','adj.',"picky about one's needs or requirements; fussy",'挑剔的；过分讲究的'],
+ ['thunder','stagnant','adj.','not flowing or running; stale or foul from standing; inactive','（水）不流动的，污浊的；停滞的，不景气的'],
+ ['thunder','correlate','v. / adj. / n.','if two or more facts, ideas, etc. correlate, they are closely connected to each other','（使）相互关联；相关的事物'],
+ ['thunder','resilient','adj.','springing back; rebounding; able to become strong again after a difficult situation or event; returning to the original form or position after being bent','有弹性的；能迅速恢复的，坚韧的'],
+ ['ped','illuminate','v.','to fill a place with light','照亮；照明'],
+ ['ped','regress','v.','to go back to an earlier and worse condition, or to a less developed way of behaving','倒退；退化；回归（到更差的状态）'],
+ ['ped','specimen','n.','a small amount or piece that is taken from something, so that it can be tested or examined; a single example of something, often an animal or plant','样本；标本；（某类的）一个实例'],
+ ['ped','ceaseless','adj.','happening for a long time without stopping','不停的；无休止的'],
+ ['ped','intermittent','adj.','stopping and starting often and for short periods; sporadic','间歇的；断断续续的'],
+ ['ped','ebb','v.','to gradually decrease','（潮水）退去；逐渐减少，衰退'],
+ ['ped','jockey','v.','to compete strongly to get into the best position or situation, or to get the most power','争夺（位置、优势）；抢占'],
+ ['ped','revue','n.','a show in a theater that includes songs, dances, and jokes about recent events','时事讽刺剧；歌舞杂剧'],
+ ['ped','metallic','adj.','metal-like','金属的；金属般的'],
+ ['ped','incense','v.','to make someone very angry','激怒；使大怒'],
+ ['rains','oblivious','adj.','unaware; unmindful','未察觉的；不在意的'],
+ ['rains','tremulous','adj.','characterized by trembling; nervous; timid; fearful','颤抖的；紧张的；胆怯的'],
+ ['rains','whim','n.','a sudden or odd notion or desire','一时的念头；心血来潮'],
+ ['rains','solvent','n.','a substance that dissolves another substance','溶剂'],
+ ['rains','sublime','adj.','supreme; complete; absolute; inspiring awe; impressing the mind with a sense of grandeur or power; something so beautiful and good that it affects you deeply','崇高的；令人敬畏的；极美好的'],
+ ['rains','cavort','v.','to behave in a high-spirited, festive manner; to make merry; to jump or dance around in a playful way','欢跳；嬉戏；尽情玩乐'],
+ ['rains','shrapnel','n.','small pieces of metal from a bomb, bullet, etc. that are scattered when it explodes','弹片'],
+ ['rains','scathing','adj.','bitterly severe, as a remark; harmful, injurious, or searing','严厉的，尖刻的；伤害性的，灼伤的'],
+ ['rains','preoccupy','v.','to absorb or engross to the exclusion of other things','使全神贯注；占据（某人）心思'],
+ ['rains','capillary','n.','one of the minute blood vessels','毛细血管']
+].map(([set,w,pos,def,zh])=>({set,w,pos,def,zh}));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='bradbury-flash-v1';
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+
+let S={set:'all',only:false,rev:false,zh:true,order:W.map(x=>x.w),i:0,flip:false};
+
+function deck(){
+  const by=Object.fromEntries(W.map(x=>[x.w,x]));
+  return S.order.map(w=>by[w]).filter(x=>(S.set==='all'||x.set===S.set)&&(!S.only||!known.has(x.w)));
+}
+const setName=id=>SETS.find(s=>s.id===id).name;
+const speaker='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+function render(){
+  $('tabs').innerHTML=[{id:'all',name:'全部 30 个'},...SETS].map(s=>`<button type="button" data-set="${s.id}" aria-pressed="${S.set===s.id}">${esc(s.name)}</button>`).join('');
+  $('only').setAttribute('aria-pressed',S.only);
+  $('dir').setAttribute('aria-pressed',S.rev);
+  $('zhbtn').setAttribute('aria-pressed',S.zh);
+  const scope=W.filter(x=>S.set==='all'||x.set===S.set);
+  const k=scope.filter(x=>known.has(x.w)).length;
+  $('known').textContent=`${k} / ${scope.length}`;
+  $('bar').style.width=(scope.length?k/scope.length*100:0)+'%';
+
+  const d=deck();
+  if(!d.length){
+    $('area').innerHTML=`<div class="empty"><h2>这一组全部掌握了！</h2><p>可以关掉「只练没掌握的」再复习一遍，或者换一组。</p></div>`;
+  }else{
+    if(S.i>=d.length)S.i=d.length-1;
+    if(S.i<0)S.i=0;
+    const c=d[S.i];
+    const wordSide=`<div class="mid"><p class="word">${esc(c.w)}</p><span class="pos">${esc(c.pos)}</span><button class="say" type="button" data-say="${esc(c.w)}">${speaker}发音</button></div>`;
+    const defSide=`<div class="mid"><p class="def">${esc(c.def)}</p>${S.zh?`<p class="zh">${esc(c.zh)}</p>`:''}${S.rev?`<span class="pos">${esc(c.pos)}</span>`:''}</div>`;
+    const fullBack=`<div class="mid"><p class="word" style="font-size:clamp(30px,6vw,44px)">${esc(c.w)} <span class="pos">${esc(c.pos)}</span></p><p class="def">${esc(c.def)}</p>${S.zh?`<p class="zh">${esc(c.zh)}</p>`:''}<button class="say" type="button" data-say="${esc(c.w)}">${speaker}发音</button></div>`;
+    const tag=`<div class="tag"><span>${esc(setName(c.set))}</span><span>${known.has(c.w)?'<span class="k">已掌握</span> · ':''}${S.i+1} / ${d.length}</span></div>`;
+    $('area').innerHTML=`<div class="stage"><div class="card${S.flip?' flip':''}" id="card" role="button" tabindex="0" aria-label="翻面">
+      <div class="face front">${tag}${S.rev?defSide:wordSide}<p class="hint">${S.rev?'想想是哪个单词，然后点一下看答案':'想想意思，然后点一下看释义'}</p></div>
+      <div class="face back">${tag}${S.rev?fullBack:defSide.replace('</div>',`<button class="say" type="button" data-say="${esc(c.w)}">${speaker}${esc(c.w)}</button></div>`)}<p class="hint">点一下翻回去</p></div>
+    </div></div>
+    <div class="nav">
+      <button class="arr" type="button" id="prev" aria-label="上一张">←</button>
+      <button class="no" type="button" id="no">再练</button>
+      <button class="yes" type="button" id="yes">会了</button>
+      <button class="arr" type="button" id="next" aria-label="下一张">→</button>
+    </div>`;
+  }
+
+  $('list').innerHTML=SETS.map(s=>`<div class="grp"><h3>${esc(s.name)}</h3>${W.filter(x=>x.set===s.id).map(x=>`<div class="row"><span class="c">${known.has(x.w)?'✓':''}</span><span class="w">${esc(x.w)}<small>${esc(x.pos)}</small></span><span class="d">${esc(x.def)}<span>${esc(x.zh)}</span></span></div>`).join('')}</div>`).join('');
+  snap();
+}
+
+function go(n){const d=deck();if(!d.length)return;S.i=(S.i+n+d.length)%d.length;S.flip=false;render()}
+function mark(ok){
+  const d=deck();if(!d.length)return;
+  const w=d[S.i].w;
+  if(ok)known.add(w);else known.delete(w);
+  save();S.flip=false;
+  if(S.only&&ok){render()}else{go(1)}
+}
+function flip(){const c=$('card');if(!c)return;S.flip=!S.flip;c.classList.toggle('flip',S.flip);snap()}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function shuffle(){const a=[...S.order];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.order=a;S.i=0;S.flip=false;render()}
+function snap(){window.claude?.hot?.snapshot?.(()=>S)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,#card');if(!t)return;
+  if(t.dataset.say){e.stopPropagation();speak(t.dataset.say);return}
+  if(t.dataset.set){S.set=t.dataset.set;S.i=0;S.flip=false;render();return}
+  switch(t.id){
+    case 'card':flip();break;
+    case 'prev':go(-1);break;
+    case 'next':go(1);break;
+    case 'yes':mark(true);break;
+    case 'no':mark(false);break;
+    case 'shuffle':shuffle();break;
+    case 'only':S.only=!S.only;S.i=0;S.flip=false;render();break;
+    case 'dir':S.rev=!S.rev;S.flip=false;render();break;
+    case 'zhbtn':S.zh=!S.zh;render();break;
+    case 'reset':
+      if(t.dataset.arm){known.clear();save();delete t.dataset.arm;t.textContent='清空进度';render()}
+      else{t.dataset.arm=1;t.textContent='再点一次确认清空';setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent='清空进度'}},3000)}
+      break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button:not(#card)')&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}
+  else if(e.key==='ArrowRight')go(1);
+  else if(e.key==='ArrowLeft')go(-1);
+  else if(e.key==='ArrowUp'){e.preventDefault();mark(true)}
+  else if(e.key==='ArrowDown'){e.preventDefault();mark(false)}
+});
+let sx=null,sy=0;
+$('area').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('area').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?1:-1)}},{passive:true});
+
+const start=d=>{if(d&&Array.isArray(d.order)&&d.order.length===W.length)S={...S,...d};render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
