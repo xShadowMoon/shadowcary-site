@@ -1,5 +1,7 @@
 // Routes hanaki.shadowcary.com to /hanaki/* and cici.shadowcary.com to /cici/* static files; serves the song list from the laptop bot with a bundled fallback.
+// xbgd.shadowcary.com proxies the PetitPlanet TileArt GitHub Pages site, so pushes to that repo show up here without a redeploy.
 const SLIME = "https://xshadowmoon.github.io/slime-mimic/";
+const TILEART = "https://xshadowmoon.github.io/PetitPlanet-TileArt/";
 const SONGS_JSON = "https://live.shadowcary.com/gequ.json";
 const COVER_RE = /^[0-9a-f]{20,}\.(png|jpe?g|webp|gif)$/i;
 
@@ -18,6 +20,7 @@ export default {
       if (!url.pathname.startsWith("/fonts/")) a.pathname = "/hanaki" + url.pathname;
       return env.ASSETS.fetch(new Request(a, request));
     }
+    if (url.hostname.startsWith("xbgd.")) return tileArt(url);
     if (url.hostname.startsWith("cici.")) {
       if (url.pathname === "/flashcards") return Response.redirect(url.origin + "/flashcards/", 301);
       const a = new URL(url);
@@ -34,6 +37,16 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+// Serves the TileArt GitHub Pages site through this Worker (github.io is unreliable from mainland China), cached at the edge for 10 minutes.
+async function tileArt(url) {
+  const r = await fetch(TILEART + url.pathname.slice(1) + url.search, { cf: { cacheTtl: 600, cacheEverything: true }, redirect: "manual" });
+  const h = new Headers(r.headers);
+  h.set("cache-control", "public, max-age=600");
+  const loc = h.get("location");
+  if (loc) h.set("location", loc.replace(/^https:\/\/xshadowmoon\.github\.io\/PetitPlanet-TileArt/i, ""));
+  return new Response(r.body, { status: r.status, headers: h });
+}
 
 // Live song list from the laptop bot; falls back to the bundled snapshot when it is offline.
 async function songsData(env, url) {
